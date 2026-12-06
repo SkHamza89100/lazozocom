@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAZEEZO | Fresh &amp; Delicious Fast Food</title>
+<meta name="description" content="LAZEEZO serves delicious, freshly prepared fast food, burgers, pizza, sandwiches, fries, wraps and more. Order your favourite food today.">
+<style>
+:root{
+  --black:#050505; --red:#D71920; --cream:#FFF1D6; --darkred:#8F1015; --white:#FFFFFF; --gold:#E8A93A;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--black);overflow-x:hidden;}
+h1,h2,h3{font-weight:900;letter-spacing:-.5px;margin:0;}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:1150px;margin:0 auto;padding:0 18px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:50px;padding:14px 26px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .15s;}
+.btn:active{transform:scale(.96);}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(215,25,32,.35);}
+.btn-black{background:var(--black);color:var(--cream);}
+.btn-green{background:#25D366;color:#fff;}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:.4px;}
+.badge-red{background:var(--red);color:#fff;}
+.badge-green{background:#2e8b57;color:#fff;}
+.badge-gold{background:var(--gold);color:#3a2400;}
+
+/* photo-style placeholder */
+.photo{background:linear-gradient(150deg,#3a1010,var(--darkred) 55%,var(--red));display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden;}
+.photo::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.18),transparent 60%);pointer-events:none;z-index:2;}
+.photo span{position:relative;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));}
+
+/* FIX: all food images now fill their photo/card area */
+.photo > img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  position:relative;
+  z-index:1;
+  margin:0;
+}
+.photo.food-photo{padding:0;overflow:hidden;}
+.photo.food-photo > img{object-fit:cover;}
+.hero-photo > img{border-radius:inherit;}
+.best-card .photo > img{object-fit:cover;}
+.offer-card .photo > img{object-fit:cover;}
+.about .photo > img{object-fit:cover;}
+.photo.food-photo.image-error{
+  padding:0;
+}
+.photo.food-photo.image-error img{display:none;}
+.photo.food-photo.image-error::before{
+  content:attr(data-fallback);
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  z-index:1;
+}
+
+header{position:sticky;top:0;z-index:50;background:var(--black);padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px;box-shadow:0 4px 16px rgba(0,0,0,.3);}
+header .wrap{display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:8px;}
+.logo img{width:40px;height:40px;border-radius:10px;}
+.logo span{color:var(--cream);font-weight:900;font-size:19px;letter-spacing:1px;}
+nav.desktop-nav{display:none;gap:26px;}
+nav.desktop-nav a{color:var(--cream);font-weight:700;font-size:14px;}
+.header-cta{display:none;}
+.hamburger{background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer;}
+@media(min-width:860px){nav.desktop-nav{display:flex;} .header-cta{display:inline-flex;} .hamburger{display:none;}}
+
+.mobile-menu{position:fixed;inset:0;background:var(--black);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--cream);font-size:21px;font-weight:800;}
+.mobile-menu .close-btn{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--cream);font-size:30px;}
+
+/* HERO */
+.hero{background:var(--black);color:var(--cream);padding:30px 0 40px;}
+.hero .wrap{display:flex;flex-direction:column;gap:26px;}
+.hero-text h1{font-size:34px;line-height:1.08;color:#fff;}
+.hero-text h1 .red{color:var(--red);}
+.hero-text p{margin:14px 0 0;font-size:14.5px;opacity:.85;max-width:380px;}
+.hero-ctas{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.trust{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap;font-size:12px;font-weight:700;opacity:.9;}
+.hero-photo{border-radius:20px;height:250px;font-size:64px;}
+@media(min-width:860px){
+  .hero .wrap{flex-direction:row;align-items:center;}
+  .hero-text{flex:1;} .hero-photo{flex:1;height:340px;}
+  .hero-text h1{font-size:48px;} .hero-text p{font-size:17px;max-width:420px;}
+}
+
+.sec{padding:46px 0;}
+.sec-head{text-align:center;margin-bottom:26px;}
+.sec-head h2{font-size:25px;}
+.sec-head p{color:var(--darkred);font-weight:700;margin-top:5px;font-size:13px;}
+.sec-black{background:var(--black);color:var(--cream);}
+.sec-black .sec-head p{color:var(--gold);}
+
+/* MENU CATEGORY GRID */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(min-width:700px){.cat-grid{grid-template-columns:repeat(6,1fr);}}
+.cat-card{background:var(--white);border-radius:16px;padding:10px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.07);}
+.cat-card .photo{width:100%;aspect-ratio:1;border-radius:12px;font-size:34px;margin-bottom:10px;}
+.cat-card h3{font-size:13px;}
+.cat-card .arrow{display:inline-block;margin-top:4px;color:var(--red);font-weight:900;}
+
+/* BESTSELLER CAROUSEL-STYLE GRID */
+.best-grid{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:700px){.best-grid{grid-template-columns:repeat(4,1fr);}}
+.best-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.08);position:relative;}
+.sec-black .best-card{background:#141414;}
+.best-card .photo{height:200px;}
+.best-card .tag{position:absolute;top:10px;left:10px;}
+.best-card .body{padding:14px;}
+.best-card h3{font-size:14.5px;color:var(--black);}
+.sec-black .best-card h3{color:#fff;}
+.best-card p{font-size:12px;color:#777;margin:5px 0 10px;}
+.best-card .row{display:flex;justify-content:space-between;align-items:center;}
+.best-card .price{font-weight:900;color:var(--red);font-size:15px;}
+.best-card .add{background:var(--red);color:#fff;border:none;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:800;}
+
+/* OFFERS */
+.offers-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:700px){.offers-grid{grid-template-columns:repeat(3,1fr);}}
+.offer-card{background:var(--darkred);border-radius:16px;overflow:hidden;color:#fff;display:flex;align-items:center;gap:12px;padding:12px;}
+.offer-card .photo{width:90px;height:90px;border-radius:12px;flex:none;font-size:30px;}
+.offer-card h3{font-size:15px;}
+.offer-card p{font-size:11.5px;opacity:.85;margin:3px 0 6px;}
+.offer-card .price-row{display:flex;align-items:center;gap:8px;}
+.offer-card .price{font-weight:900;}
+.offers-cta{text-align:center;margin-top:22px;}
+
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+@media(min-width:700px){.why-grid{grid-template-columns:repeat(4,1fr);}}
+.why-card{background:var(--white);border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);}
+.why-card .emoji{font-size:30px;margin-bottom:6px;}
+.why-card h3{font-size:13.5px;margin-bottom:3px;}
+.why-card p{font-size:11.5px;color:#555;margin:0;}
+
+.about{display:flex;flex-direction:column;gap:22px;}
+.about .photo{width:100%;aspect-ratio:15/10;border-radius:20px;font-size:60px;}
+.about-text h2{font-size:24px;margin-bottom:10px;}
+.about-text p{color:#333;line-height:1.6;font-size:14.5px;}
+@media(min-width:820px){.about{flex-direction:row;align-items:center;} .about .photo{flex:1;} .about-text{flex:1;}}
+
+.insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+@media(min-width:700px){.insta-grid{grid-template-columns:repeat(8,1fr);}}
+.insta-grid .photo{aspect-ratio:1;border-radius:10px;font-size:24px;}
+
+.reviews{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:700px){.reviews{grid-template-columns:repeat(3,1fr);}}
+.review-card{background:var(--white);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;gap:10px;}
+.review-card .avatar{width:34px;height:34px;border-radius:50%;background:var(--darkred);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+.review-card p.quote{font-size:13px;color:#333;line-height:1.5;margin:0;}
+.review-card .who{margin-top:6px;font-weight:800;font-size:11.5px;color:var(--darkred);}
+
+.contact-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+@media(min-width:700px){.contact-grid{grid-template-columns:1.1fr 1fr;}}
+.contact-card{background:var(--white);border-radius:16px;padding:18px;}
+.contact-card h3{font-size:13px;margin-bottom:3px;color:var(--darkred);}
+.contact-card p{font-size:13.5px;color:#333;margin:0 0 12px;}
+.map-box{background:#ddd;border-radius:16px;height:150px;display:flex;align-items:center;justify-content:center;color:#888;font-weight:700;font-size:13px;}
+.contact-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+
+.final-cta{background:linear-gradient(135deg,var(--red),var(--darkred));color:#fff;text-align:center;padding:52px 0;}
+.final-cta h2{font-size:28px;}
+.final-cta p{margin-top:8px;opacity:.9;}
+.final-cta .btn-black{margin-top:22px;font-size:16px;padding:16px 32px;}
+
+footer{background:var(--black);color:var(--cream);padding:36px 0 100px;}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:700px){.footer-grid{grid-template-columns:2fr 1fr 1fr;}}
+footer h4{font-size:13px;margin-bottom:8px;color:#fff;}
+footer a,footer p{font-size:12.5px;color:#bbb;line-height:2;}
+.footer-logo{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.footer-logo img{width:32px;border-radius:8px;}
+.copyright{text-align:center;margin-top:26px;font-size:11.5px;color:#777;border-top:1px solid #222;padding-top:18px;}
+
+.mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--black);display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.3);}
+.mobile-bar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--cream);font-size:10px;font-weight:800;flex:1;text-align:center;}
+.mobile-bar .icon{font-size:18px;}
+.mobile-bar .highlight{background:var(--red);border-radius:12px;padding:6px 4px;margin:-6px 2px;color:#fff;}
+@media(min-width:860px){.mobile-bar{display:none;} footer{padding-bottom:36px;}}
+
+.wa-icon{width:1em;height:1em;display:inline-block;vertical-align:-2px;fill:currentColor;}
+.btn-green .wa-icon{fill:#fff;}
+
+/* ORDER HELP PAGE (overlay) */
+.order-page{position:fixed;inset:0;background:var(--black);color:var(--cream);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;}
+.order-page.open{display:flex;}
+.order-page .close-btn{position:absolute;top:22px;right:22px;background:none;border:none;color:var(--cream);font-size:30px;cursor:pointer;}
+.order-page .op-icon{font-size:54px;margin-bottom:18px;}
+.order-page h2{font-size:24px;color:#fff;max-width:420px;line-height:1.3;}
+.order-page p{margin-top:12px;color:#ccc;font-size:14px;max-width:360px;}
+.order-page .op-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;justify-content:center;}
+.order-page .btn{font-size:15px;padding:15px 28px;}
+
+.photo[data-fallback]::before{
+  content:attr(data-fallback);
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  z-index:0;
+}
+</style>
+</head>
+<body>
+<!-- FOOD IMAGE FILES: keep these files beside this HTML in a /photos/ folder. -->
+
+<header>
+  <div class="wrap">
+    <div class="logo"><img src="data:image/jpeg;base64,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" alt="LAZEEZO logo"><span>LAZEEZO</span></div>
+    <nav class="desktop-nav"><a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a href="#order" class="btn btn-red header-cta">ORDER NOW 🛒</a>
+    <button class="hamburger" onclick="document.getElementById('mmenu').classList.add('open')">&#9776;</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mmenu">
+  <button class="close-btn" onclick="document.getElementById('mmenu').classList.remove('open')">&times;</button>
+  <a href="#hero" onclick="closeMenu()">Home</a><a href="#menu" onclick="closeMenu()">Menu</a>
+  <a href="#offers" onclick="closeMenu()">Offers</a><a href="#about" onclick="closeMenu()">About</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>CRAVE IT.<br>LOVE IT.<br><span class="red">LAZEEZO IT.</span></h1>
+      <p>Your favourite fast food, freshly made and loaded with flavour.</p>
+      <div class="hero-ctas">
+        <a href="#order" class="btn btn-red">ORDER NOW 🛒</a>
+        <a href="#menu" class="btn btn-black" style="background:transparent;border:2px solid var(--cream);">VIEW MENU</a>
+      </div>
+      <div class="trust"><span>🔥 Freshly Made</span><span>⚡ Quick Service</span><span>❤️ Made with Love</span></div>
+    </div>
+    <div class="hero-photo photo"><img src="photos/01_hero_food_platter.png" alt="LAZEEZO food platter" loading="eager"></div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head"><h2>WHAT'S COOKING?</h2><p>Big flavours. Fresh bites. Zero boring food.</p></div>
+    <div class="cat-grid">
+      <div class="cat-card"><div class="photo food-photo" data-fallback="🍔"><img src="photos/02_burger.png" alt="Burgers" loading="lazy"></div><h3>Burgers</h3><span class="arrow">›</span></div>
+      <div class="cat-card"><div class="photo food-photo" data-fallback="🍕"><img src="photos/03_pizza.png" alt="Pizza" loading="lazy"></div><h3>Pizza</h3><span class="arrow">›</span></div>
+      <div class="cat-card"><div class="photo food-photo" data-fallback="🥪"><img src="photos/04_sandwich.png" alt="Sandwiches" loading="lazy"></div><h3>Sandwiches</h3><span class="arrow">›</span></div>
+      <div class="cat-card"><div class="photo food-photo" data-fallback="🍟"><img src="photos/05_fries.png" alt="Fries and sides" loading="lazy"></div><h3>Fries &amp; Sides</h3><span class="arrow">›</span></div>
+      <div class="cat-card"><div class="photo food-photo" data-fallback="🌯"><img src="photos/06_wrap.png" alt="Wraps" loading="lazy"></div><h3>Wraps</h3><span class="arrow">›</span></div>
+      <div class="cat-card"><div class="photo food-photo" data-fallback="🥤"><img src="photos/07_beverage.png" alt="Beverages" loading="lazy"></div><h3>Beverages</h3><span class="arrow">›</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-black">
+  <div class="wrap">
+    <div class="sec-head"><h2>LAZEEZO FAVOURITES</h2><p>Our most loved. Your next favourite.</p></div>
+    <div class="best-grid">
+      <div class="best-card"><span class="tag badge badge-red">BESTSELLER</span><div class="photo"><img src="photos/08_bestseller_burger.png" alt="Classic Zinger Burger" loading="lazy" onerror="this.style.display='none'; this.parentElement.dataset.fallback='🍔';"></div><div class="body"><h3>Classic Zinger Burger</h3><p>Crispy chicken, fresh lettuce, special sauce.</p><div class="row"><span class="price">₹49</span><button class="add">Add to Order</button></div></div></div>
+      <div class="best-card"><span class="tag badge badge-gold">MUST TRY</span><div class="photo"><img src="photos/09_bestseller_pizza.png" alt="Cheese Burst Pizza" loading="lazy" onerror="this.style.display='none'; this.parentElement.dataset.fallback='🍕';"></div><div class="body"><h3>Cheese Burst Pizza</h3><p>Loaded cheese, fresh veggies, perfect crust.</p><div class="row"><span class="price">₹129</span><button class="add">Add to Order</button></div></div></div>
+      <div class="best-card"><span class="tag badge badge-red">HOT</span><div class="photo"><img src="photos/10_loaded_fries.png" alt="Loaded Fries" loading="lazy" onerror="this.style.display='none'; this.parentElement.dataset.fallback='🍟';"></div><div class="body"><h3>Loaded Fries</h3><p>Crispy fries with cheese sauce &amp; toppings.</p><div class="row"><span class="price">₹99</span><button class="add">Add to Order</button></div></div></div>
+      <div class="best-card"><span class="tag badge badge-green">NEW</span><div class="photo"><img src="photos/11_chicken_wrap.png" alt="Chicken Wrap" loading="lazy" onerror="this.style.display='none'; this.parentElement.dataset.fallback='🌯';"></div><div class="body"><h3>Chicken Wrap</h3><p>Grilled chicken, fresh veggies, creamy sauce.</p><div class="row"><span class="price">₹60</span><button class="add">Add to Order</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="offers" style="background:var(--red);">
+  <div class="wrap">
+    <div class="sec-head"><h2 style="color:#fff;">MORE FOOD. MORE FUN. MORE VALUE.</h2></div>
+    <div class="offers-grid">
+      <div class="offer-card"><div class="photo"><img src="photos/12_combo_food.png" alt="COMBO DEAL" loading="lazy"></div><div><h3>COMBO DEAL</h3><p>Burger + Fries + Drink</p><div class="price-row"><span class="price">₹149</span><span class="badge badge-gold">SAVE ₹80</span></div></div></div>
+      <div class="offer-card"><div class="photo"><img src="photos/03_pizza.png" alt="FAMILY FEAST" loading="lazy"></div><div><h3>FAMILY FEAST</h3><p>Perfect for sharing</p><div class="price-row"><span class="price">₹199</span><span class="badge badge-gold">SAVE ₹200</span></div></div></div>
+      <div class="offer-card"><div class="photo"><img src="photos/07_beverage.png" alt="STUDENT COMBO" loading="lazy"></div><div><h3>STUDENT COMBO</h3><p>Affordable everyday meal</p><div class="price-row"><span class="price">₹79</span><span class="badge badge-gold">SAVE ₹50</span></div></div></div>
+    </div>
+    <div class="offers-cta"><a href="#order" class="btn btn-black">GRAB THE DEAL</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-card"><div class="emoji">🔥</div><h3>Fresh &amp; Hot</h3><p>Every order is prepared fresh.</p></div>
+      <div class="why-card"><div class="emoji">🥬</div><h3>Quality Ingredients</h3><p>We focus on great taste and quality.</p></div>
+      <div class="why-card"><div class="emoji">⚡</div><h3>Quick Service</h3><p>Good food without the long wait.</p></div>
+      <div class="why-card"><div class="emoji">❤️</div><h3>Made for Food Lovers</h3><p>Food that keeps you coming back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="photo"><img src="photos/01_hero_food_platter.png" alt="About LAZEEZO" loading="lazy"></div>
+      <div class="about-text">
+        <h2>FOOD THAT BRINGS THE VIBE.</h2>
+        <p>LAZEEZO is all about serving delicious, fun and satisfying fast food made for people who love great taste. From quick bites to filling combos, we're here to make every craving worth it.</p>
+        <a href="#menu" class="btn btn-red" style="margin-top:14px;">Our Story →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-black">
+  <div class="wrap">
+    <div class="sec-head"><h2>FOLLOW THE LAZEEZO VIBE</h2><p>Good food. Real moments. Follow us for more!</p></div>
+    <div class="insta-grid">
+      <div class="photo"><span> <img src="photos/02_burger.png" alt="Burger" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/03_pizza.png" alt="Fries" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/04_sandwich.png" alt="Sandwich" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/05_fries.png" alt="Pizza" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/06_wrap.png" alt="Hot Dog" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/07_beverage.png" alt="Salad" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/02_burger.png" alt="Soda" loading="lazy"></span></div>
+      <div class="photo"><span><img src="photos/04_sandwich.png" alt="Sandwich" loading="lazy"></span></div>
+    </div>
+    <div style="text-align:center;margin-top:20px;"><a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-red">FOLLOW US ON INSTAGRAM</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>WHAT OUR CUSTOMERS SAY</h2></div>
+    <div class="reviews">
+      <div class="review-card"><div class="avatar">🙂</div><div><p class="quote">"Absolutely loved the burger! Fresh, tasty and super filling."</p><p class="who">— Happy Customer</p></div></div>
+      <div class="review-card"><div class="avatar">🙂</div><div><p class="quote">"Great place for a quick bite with friends."</p><p class="who">— Happy Customer</p></div></div>
+      <div class="review-card"><div class="avatar">🙂</div><div><p class="quote">"Loved the combo. Great taste and value."</p><p class="who">— Happy Customer</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>COME GRAB A BITE</h2></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>📍 LAZEEZO ADDRESS</h3><p>Amtala DH Road, Bishnupur II, Kolkata, West Bengal - 743503</p>
+        <h3>📞 PHONE NUMBER</h3><p>+91 81000 32381</p>
+        <h3>🕐 OPENING HOURS</h3><p>10:00 AM – 11:00 PM (Everyday)</p>
+        <div class="contact-btns">
+          <a href="https://www.google.com/maps/place/Diamond+Harbour+Rd,+West+Bengal/@22.3573418,88.2678276,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02647188f2256b:0x3cdf636d6abc71f5!8m2!3d22.3573369!4d88.2704025!16s%2Fg%2F1td7xhlf?entry=ttu&g_ep=EgoyMDI2MDkyMS4wIKXMDSoASAFQAw%3D%3D"" target="_blank" rel="noopener" class="btn btn-black">GET DIRECTIONS</a>
+          <a href="tel:+918100032381" class="btn btn-red">CALL NOW</a>
+          <a href="https://wa.me/918100032381" target="_blank" rel="noopener" class="btn btn-green">ORDER ON WHATSAPP</a>
+        </div>
+      </div>
+     
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="order">
+  <div class="wrap">
+    <h2>YOUR CRAVING IS CALLING.</h2>
+    <p>Don't just think about it. LAZEEZO it.</p>
+    <a href="https://wa.me/918100032381" target="_blank" rel="noopener" class="btn btn-black">ORDER NOW 🍔</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-logo"><img src="data:image/jpeg;base64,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" alt="LAZEEZO"><strong style="color:#fff;">LAZEEZO</strong></div><p>Delicious, freshly prepared fast food — made for food lovers.</p></div>
+      <div><h4>Quick Links</h4><a href="#menu">Menu</a><br><a href="#offers">Offers</a><br><a href="#about">About</a><br><a href="#contact">Contact</a></div>
+      <div><h4>Follow Us</h4>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><br>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><br>
+        <a href="https://wa.me/918100032381" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 32 32" style="margin-right:4px;"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.5c0 2.42.68 4.68 1.86 6.61L3 29l7.06-2.31a12.44 12.44 0 0 0 5.94 1.51h.01c6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3Zm0 22.7h-.01a10.2 10.2 0 0 1-5.2-1.43l-.37-.22-4.19 1.37 1.4-4.08-.24-.42a10.2 10.2 0 0 1-1.56-5.42c0-5.66 4.6-10.26 10.27-10.26 2.74 0 5.32 1.07 7.26 3.01a10.19 10.19 0 0 1 3 7.25c0 5.66-4.6 10.2-10.36 10.2Zm5.63-7.67c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.69.16-.2.31-.79 1-.97 1.2-.18.21-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.63.14-.14.31-.36.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.69-1.67-.95-2.29-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.52.08-.79.39-.28.31-1.04 1.02-1.04 2.48s1.06 2.87 1.21 3.07c.16.21 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.28-.2-.59-.35Z"/></svg>WhatsApp</a><br>
+        <a href="tel:+918100032381">+91 81000 32281</a><br>
+        <span>Amtala DH Road, Bishnupur II, Kolkata, West Bengal - 743503</span><br><span>10:00 AM – 11:00 PM</span>
+      </div>
+    </div>
+    
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="#hero"><span class="icon">🏠</span>Home</a>
+  <a href="#menu"><span class="icon">🍔</span>Menu</a>
+  <a href="https://wa.me/918100032281" target="_blank" rel="noopener"><span class="icon"><svg class="wa-icon" viewBox="0 0 32 32"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.5c0 2.42.68 4.68 1.86 6.61L3 29l7.06-2.31a12.44 12.44 0 0 0 5.94 1.51h.01c6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3Zm0 22.7h-.01a10.2 10.2 0 0 1-5.2-1.43l-.37-.22-4.19 1.37 1.4-4.08-.24-.42a10.2 10.2 0 0 1-1.56-5.42c0-5.66 4.6-10.26 10.27-10.26 2.74 0 5.32 1.07 7.26 3.01a10.19 10.19 0 0 1 3 7.25c0 5.66-4.6 10.2-10.36 10.2Zm5.63-7.67c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.69.16-.2.31-.79 1-.97 1.2-.18.21-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.63.14-.14.31-.36.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.69-1.67-.95-2.29-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.52.08-.79.39-.28.31-1.04 1.02-1.04 2.48s1.06 2.87 1.21 3.07c.16.21 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.28-.2-.59-.35Z"/></svg></span>WhatsApp</a>
+  <a href="#order" class="highlight"><span class="icon">🛒</span>Order</a>
+</div>
+
+<div class="order-page" id="orderPage">
+  <button class="close-btn" onclick="closeOrderPage()">&times;</button>
+  <div class="op-icon">🍔</div>
+  <h2>If You Want To Order, You Can Chat On WhatsApp Or Call</h2>
+  <p>We'll take your order and get it prepared fresh, fast.</p>
+  <div class="op-btns">
+    <a href="https://wa.me/918100032281" target="_blank" rel="noopener" class="btn btn-green"><svg class="wa-icon" viewBox="0 0 32 32"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.5c0 2.42.68 4.68 1.86 6.61L3 29l7.06-2.31a12.44 12.44 0 0 0 5.94 1.51h.01c6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3Zm0 22.7h-.01a10.2 10.2 0 0 1-5.2-1.43l-.37-.22-4.19 1.37 1.4-4.08-.24-.42a10.2 10.2 0 0 1-1.56-5.42c0-5.66 4.6-10.26 10.27-10.26 2.74 0 5.32 1.07 7.26 3.01a10.19 10.19 0 0 1 3 7.25c0 5.66-4.6 10.2-10.36 10.2Zm5.63-7.67c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.69.16-.2.31-.79 1-.97 1.2-.18.21-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.63.14-.14.31-.36.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.69-1.67-.95-2.29-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.52.08-.79.39-.28.31-1.04 1.02-1.04 2.48s1.06 2.87 1.21 3.07c.16.21 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.28-.2-.59-.35Z"/></svg> Chat on WhatsApp</a>
+    <a href="tel:+918100032381" class="btn btn-red">📞 Call Now</a>
+  </div>
+</div>
+
+<script>
+function closeMenu(){document.getElementById('mmenu').classList.remove('open');}
+function openOrderPage(){document.getElementById('orderPage').classList.add('open');}
+function closeOrderPage(){document.getElementById('orderPage').classList.remove('open');}
+document.querySelectorAll('.add').forEach(btn=>{
+  btn.addEventListener('click',openOrderPage);
+});
+</script>
+
+<script>
+/* LAZEEZO food-image safety fix:
+   If a photo path is missing, the card stays intact and shows an emoji fallback. */
+document.querySelectorAll('.food-photo img').forEach(function(img){
+  img.addEventListener('error', function(){
+    var box = img.closest('.food-photo');
+    if (box) box.classList.add('image-error');
+  });
+});
+</script>
+
+</body>
